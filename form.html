@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Creation</title>
+
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eef2ff;
+            margin: 0;
+        }
+        #formBox {
+            width: 300px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #aaa;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #888;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: purple;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkviolet;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="formBox"></div>
+
+<script>
+    let form = document.createElement("form");
+
+    let nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.placeholder = "Enter Name";
+
+    let emailInput = document.createElement("input");
+    emailInput.type = "email";
+    emailInput.placeholder = "Enter Email";
+
+    let btn = document.createElement("button");
+    btn.type = "submit";
+    btn.innerText = "Submit";
+
+    form.appendChild(nameInput);
+    form.appendChild(emailInput);
+    form.appendChild(btn);
+
+    document.getElementById("formBox").appendChild(form);
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault(); 
+        alert("Form submitted successfully!");
+    });
+    document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+</script>
+
+</body>
+</html>
